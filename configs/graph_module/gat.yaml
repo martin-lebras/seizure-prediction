@@ -1,0 +1,27 @@
+defaults:
+  - default
+  - _self_
+
+_target_: helpers.models.modules.graph.ModularGraph
+# Two‐layer GATv2 baseline:
+#  • First layer: multi‐head attention to learn 32 features per head
+#  • Second layer: aggregate heads into a single 32‐dim output
+conv_layers:
+  conv1:
+    _target_: torch_geometric.nn.GATv2Conv
+    in_channels: 354
+    out_channels: 32
+    heads: 8
+    concat: true          # keep heads separate (32 × 4 dims)
+    dropout: 0.6
+  conv2:
+    _target_: torch_geometric.nn.GATv2Conv
+    in_channels: 256   # match first layer’s concat output
+    out_channels: 32
+    heads: 1
+    concat: false         # average heads into 32‐dim
+    dropout: 0.6
+activation: gelu
+use_batchnorm: False
+pool_type: mean
+num_classes: 1

@@ -1,0 +1,36 @@
+# Dataset
+seiz-eeg
+
+# Core scientific stack
+numpy
+pandas
+scipy
+signatory
+
+# PyTorch and Lightning
+torch
+torch_geometric
+pytorch-lightning
+
+# Hydra and OmegaConf for configuration
+hydra-core
+omegaconf
+
+# Logging
+wandb
+tensorboard
+
+# Metrics
+torchmetrics
+
+# Progress bars
+tqdm
+
+# Parquet file support
+pyarrow
+
+# Data validation (used in EEGDataset)
+pandera
+
+# Jupyter Notebook support
+jupyter
